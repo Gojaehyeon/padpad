@@ -1,0 +1,55 @@
+name: Padpad
+options:
+  bundleIdPrefix: dev.go.padpad
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+packages:
+  OpenMultitouchSupport:
+    url: https://github.com/Kyome22/OpenMultitouchSupport
+    from: "3.0.3"
+
+targets:
+  Padpad:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Padpad
+    dependencies:
+      - package: OpenMultitouchSupport
+    info:
+      path: Padpad/Info.plist
+      properties:
+        CFBundleDisplayName: Padpad
+        CFBundleShortVersionString: "0.1.0"
+        LSMinimumSystemVersion: "13.0"
+        NSHumanReadableCopyright: ""
+        LSUIElement: false
+    entitlements:
+      path: Padpad/Padpad.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.cs.disable-library-validation: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.go.padpad.mac
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_IDENTITY: "-"
+          ENABLE_HARDENED_RUNTIME: NO
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Developer ID Application: Jahyeon Ko (RP5GZ99V95)"
+          DEVELOPMENT_TEAM: RP5GZ99V95
+          ENABLE_HARDENED_RUNTIME: YES
+          OTHER_CODE_SIGN_FLAGS: "--timestamp --options=runtime"
